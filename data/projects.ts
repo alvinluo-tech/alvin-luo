@@ -81,4 +81,23 @@ export const PROJECTS: Project[] = [
     image: "/projects/taskflow.webp",
     // 技术栈未核实（仓库暂不可访问），X-Ray 架构链路留空，组件自动隐藏按钮
   },
+  {
+    id: "agent-handbook",
+    title: "Agent Handbook — Pixel-Art Guide to Agent Engineering",
+    titleZh: "Agent 开发工程师全指南 — 像素风互动手册",
+    desc: "An open-source handbook that takes you from “what even is an agent” to production multi-agent systems: 19 chapters on the agent loop, context engineering, MCP, sandboxes, memory, RAG and evals — with 21 original diagrams, 88 curated papers and 68 open-source projects.",
+    descZh:
+      "像素风开源手册，从「什么是 Agent」一路讲到多智能体工业落地：19 章主线覆盖 Agent Loop、上下文工程、MCP、沙箱、记忆、RAG 与评估，配 21 张原创架构图解、88 篇归类论文与 68 个开源项目兵器谱。",
+    tags: ["React 19", "Vite 8", "像素风 UI", "开源教程"],
+    demo: "https://agent-handbook.alvin-luo.me/",
+    repo: "https://github.com/alvinluo-tech/agent-handbook",
+    art: "dots",
+    image: "/projects/agent-handbook.webp",
+    arch: [
+      { tier: "01 · CLIENT", name: "React 19 + Vite 8", desc: "纯静态零后端 · 打开即读" },
+      { tier: "02 · CONTENT", name: "19 章主线 + 21 张图解", desc: "结构化数据驱动 · 顺序即学习路径" },
+      { tier: "03 · CURATION", name: "88 篇论文 + 68 个项目", desc: "全部归类到对应章节，可顺着读" },
+      { tier: "04 · WORKSHOP", name: "3 个企业级实战工坊", desc: "可运行循环演示 · 清单式验收" },
+    ],
+  },
 ];

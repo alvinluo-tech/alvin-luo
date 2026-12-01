@@ -29,6 +29,9 @@ function getAiResponse(query: string): string {
   if (!q || q === "ai" || q === "ask") {
     return "🤖 [Alvin AI]: Ask me anything! Try:\n  • ai ask what is CoreLayer & MCP?\n  • ai ask how did you hit 100KG bench press?\n  • ai ask tell me about your projects\n  • ai ask why Durham, UK?";
   }
+  if (q.includes("handbook") || q.includes("指南") || q.includes("tutorial") || q.includes("learn agent")) {
+    return "📖 [Alvin AI]: Agent Handbook is Alvin's open-source, pixel-art field guide to agent engineering — 19 chapters from the agent loop to production multi-agent systems, plus 21 original diagrams, 88 curated papers, 68 open-source projects and 3 workshop builds. Read it at agent-handbook.alvin-luo.me";
+  }
   if (q.includes("mcp") || q.includes("agent") || q.includes("corelayer") || q.includes("llm")) {
     return "🤖 [Alvin AI]: CoreLayer is Alvin's 500+ commit flagship project — a local-first desktop control plane for governed AI agents. It wraps Claude Code / Codex / OpenCode as permission-guarded workers, unifies tool execution over stdio/HTTP/SSE with Model Context Protocol (MCP), and routes tasks dynamically across DeepSeek, MiMo and OpenAI endpoints. Check the exploded 3D system deck in the #projects section!";
   }
@@ -42,7 +45,7 @@ function getAiResponse(query: string): string {
     return "📮 [Alvin AI]: Alvin has explored 11 countries and 38 stops across Asia, Europe and Africa — from Durham castle and Icelandic glaciers to Bangkok street markets and Sahara dunes. Check out the interactive D3 Equal Earth map and vintage consular visa stamps at /travel!";
   }
   if (q.includes("project") || q.includes("built") || q.includes("work") || q.includes("app") || q.includes("portfolio")) {
-    return "🚀 [Alvin AI]: Flagship projects shipped by Alvin:\n  1. CoreLayer — Local-first AI agent control plane (500+ commits, Tauri 2 + Rust + MCP).\n  2. Encounter — End-to-end encrypted intimacy tracker for couples (AES-256-GCM + Supabase).\n  3. TaskFlow — Productivity OS managing cognitive energy instead of time.\n  4. EasySplit — 90% accuracy OCR grocery receipt splitter with FastAPI + Docker.\nCheck them out in the #projects section!";
+    return "🚀 [Alvin AI]: Flagship projects shipped by Alvin:\n  1. CoreLayer — Local-first AI agent control plane (500+ commits, Tauri 2 + Rust + MCP).\n  2. Encounter — End-to-end encrypted intimacy tracker for couples (AES-256-GCM + Supabase).\n  3. TaskFlow — Productivity OS managing cognitive energy instead of time.\n  4. Agent Handbook — Open-source pixel-art playbook for agent engineers (19 chapters, 88 papers, 68 projects).\n  5. EasySplit — 90% accuracy OCR grocery receipt splitter with FastAPI + Docker.\nCheck them out in the #projects section!";
   }
   if (q.includes("stack") || q.includes("tech") || q.includes("language") || q.includes("react") || q.includes("tailwind") || q.includes("css") || q.includes("rust")) {
     return "⚡ [Alvin AI]: Core stack: Next.js 16 (App Router), React 19, TypeScript, Rust/Tauri 2, Node.js (Hono), and Python. Alvin adheres to zero-runtime Vanilla CSS architecture—mastering fundamental web APIs for 60fps performance without framework bloat.";
