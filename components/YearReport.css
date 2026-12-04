@@ -796,18 +796,33 @@
   }
 
   .yr-shelf {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.65rem;
+    /* 11 本时 2 列要 6 排，会把面板顶出 88vh；3 列 4 排刚好放得下 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
     margin: 1.2rem 0;
   }
 
   .yr-book {
-    padding: 0.75rem 0.65rem;
+    /* 3 列后作者名（nowrap）会把网格撑宽，必须允许收缩才能省略号截断 */
+    min-width: 0;
+    padding: 0.6rem 0.5rem;
+    gap: 0.35rem;
   }
 
   .yr-book b {
-    font-size: 0.78rem;
-    min-height: 2.4em;
+    /* 3 列更窄：允许标题排到 3 行，否则长书名会被 2 行截断 */
+    font-size: 0.74rem;
+    min-height: 2.7em;
+    -webkit-line-clamp: 3;
+  }
+
+  .yr-book-author {
+    font-size: 0.62rem;
+  }
+
+  .yr-book em {
+    font-size: 0.62rem;
+    padding: 0.12em 0.4em;
   }
 
   .yr-postcard {
