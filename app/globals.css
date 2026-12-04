@@ -4137,11 +4137,12 @@ a {
   writing-mode: vertical-rl;
   font-weight: 700;
   letter-spacing: 0.06em;
-  max-height: calc(var(--bh, 160px) - 22px);
+  max-height: calc(var(--bh, 160px) - 12px);
   overflow: hidden;
-  /* 字号已按标题长度反推；万一仍超出，至少让截断可见而不是静默裁掉 */
+  /* 超长英文标题（如 The Five People You Meet in Heaven）在竖排里
+     于空格处折成两栏，由 fitFontSize 按每栏长度放大字号；放得下的标题不会折 */
+  white-space: normal;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .book-note {

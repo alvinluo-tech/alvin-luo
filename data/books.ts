@@ -113,8 +113,9 @@ export const BOOKS: Book[] = [
     stars: 4,
   },
   {
-    title: "相约星期二",
-    en: "Tuesdays with Morrie",
+    /* 读的是英文原版：书脊显示英文书名，中文版名放次级信息 */
+    title: "Tuesdays with Morrie",
+    en: "相约星期二",
     author: "Mitch Albom",
     year: "1997",
     color: "#e4d9c3",
@@ -122,8 +123,8 @@ export const BOOKS: Book[] = [
     stars: 5,
   },
   {
-    title: "你在天堂里遇见的五个人",
-    en: "The Five People You Meet in Heaven",
+    title: "The Five People You Meet in Heaven",
+    en: "你在天堂里遇见的五个人",
     author: "Mitch Albom",
     year: "2003",
     color: "#8b9270",
@@ -131,8 +132,8 @@ export const BOOKS: Book[] = [
     stars: 4,
   },
   {
-    title: "一日重生",
-    en: "For One More Day",
+    title: "For One More Day",
+    en: "一日重生",
     author: "Mitch Albom",
     year: "2006",
     color: "#3b3427",

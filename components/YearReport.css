@@ -798,8 +798,8 @@
   .yr-shelf {
     /* 11 本时 2 列要 6 排，会把面板顶出 88vh；3 列 4 排刚好放得下 */
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-    margin: 1.2rem 0;
+    gap: 0.4rem;
+    margin: 0.9rem 0;
   }
 
   .yr-book {
@@ -810,10 +810,10 @@
   }
 
   .yr-book b {
-    /* 3 列更窄：允许标题排到 3 行，否则长书名会被 2 行截断 */
+    /* 3 列更窄：最长书名（The Five People You Meet in Heaven）要留到 4 行 */
     font-size: 0.74rem;
     min-height: 2.7em;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
   }
 
   .yr-book-author {

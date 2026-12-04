@@ -27,9 +27,10 @@ const ROW_SIZE = 6;
 /* 书脊轮廓：高度 / 宽度 / 倾角。已按高度降序排列 —— 最长的标题会拿到
    第一个（最高最宽），见 profileOf 的分配逻辑 */
 const PROFILES = [
-  { h: 182, w: 34, lean: -1.2 },
+  /* 最长的标题拿这一档：182 高 + 42 宽，够它在竖排里折成两栏 */
+  { h: 182, w: 42, lean: -1.2 },
   { h: 176, w: 30, lean: 0.8 },
-  { h: 172, w: 40, lean: -0.8 },
+  { h: 172, w: 34, lean: -0.8 },
   { h: 168, w: 28, lean: 1.2 },
   { h: 162, w: 36, lean: 0 },
   { h: 158, w: 26, lean: -1.4 },
@@ -55,10 +56,14 @@ function unitsOf(title: string) {
   return units;
 }
 
-/** 由可用高度与标题长度反推字号（保留两位，避免行内样式出现 17 位小数） */
+/** 由可用高度与标题长度反推字号（保留两位，避免行内样式出现 17 位小数）。
+ *  超长英文标题单栏放不下时，竖排会在空格处折成两栏 —— 字号按「每栏」长度算，
+ *  否则会被死死压在 9.6px 下限、还被 ellipsis 截掉。 */
 function fitFontSize(title: string, spineHeight: number) {
   const avail = spineHeight - TITLE_INSET;
-  const raw = Math.min(Math.max((avail * SAFETY) / Math.max(unitsOf(title), 1), FS_MIN), FS_MAX);
+  const units = unitsOf(title);
+  const columns = units > 16 ? 2 : 1;
+  const raw = Math.min(Math.max((avail * SAFETY) / Math.max(units / columns, 1), FS_MIN), FS_MAX);
   return Math.round(raw * 100) / 100;
 }
 
