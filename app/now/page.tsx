@@ -40,8 +40,8 @@ const SECTIONS = [
     title: "LIVING",
     items: [
       {
-        en: "Back in Guangzhou — rebuilding a routine around applications, study and the gym",
-        zh: "回到广州 — 围绕投递、学习和健身重建日常节奏",
+        en: "Back in Guangzhou since 24 September — rebuilding a routine around applications, study and the gym",
+        zh: "9 月 24 日回到广州 — 围绕投递、学习和健身重建日常节奏",
       },
       {
         en: "Bench 100KG as the baseline; planning where the next trip goes",
