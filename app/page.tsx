@@ -4,7 +4,7 @@ import Projects from "@/components/Projects";
 import GitHubTile from "@/components/GitHubTile";
 import MusicBand from "@/components/MusicBand";
 import DailyPick from "@/components/DailyPick";
-import LondonClock from "@/components/LondonClock";
+import LocalClock from "@/components/LocalClock";
 import TerminalTile from "@/components/TerminalTile";
 import BookshelfTile from "@/components/BookshelfTile";
 import BenchPressTile from "@/components/BenchPressTile";
@@ -119,8 +119,8 @@ export default function Home() {
               </h3>
               <p className="tile-room-desc">
                 <T
-                  en="The desk hides my projects, the window follows the time in Durham, and the cat purrs when you click it."
-                  zh="书桌里藏着项目，窗景随杜伦当地时间变化，点一下猫还会听见呼噜声。"
+                  en="The desk hides my projects, the window follows the time in Guangzhou, and the cat purrs when you click it."
+                  zh="书桌里藏着项目，窗景随广州当地时间变化，点一下猫还会听见呼噜声。"
                 />
               </p>
               <span className="tile-room-enter">
@@ -161,26 +161,29 @@ export default function Home() {
           {/* 个人介绍与生活哲学 */}
           <article className="tile tile-about">
             <h3 className="tile-title">ABOUT</h3>
-            <LondonClock />
+            <LocalClock />
             <p>
               <T
                 en={
                   <>
                     Code is my day job, lifting is how I recharge.
                     <br />
-                    Full-stack software engineer based in Durham, UK. I craft
-                    resilient distributed systems, local-first AI tools, and
-                    delightful web interactions. When away from the keyboard,
-                    you&apos;ll find me benching 100KG or exploring cobblestone alleys.
+                    Full-stack software engineer based in Guangzhou, China —
+                    MSc graduate of Durham University. I craft resilient
+                    distributed systems, local-first AI tools, and delightful
+                    web interactions. Currently job hunting with a daily study
+                    grind; away from the keyboard you&apos;ll find me benching
+                    100KG or out walking the city.
                   </>
                 }
                 zh={
                   <>
                     写代码是我的日常，撸铁是我的充电方式。
                     <br />
-                    现居英国杜伦的全栈软件工程师。专注打磨高可用分布式架构、
-                    本地优先 AI Agent 工具以及充满交互质感的数字体验。离线时，
-                    要么在健身房冲击 100KG 卧推，要么在小镇石板路上散步看云。
+                    现居广州的全栈软件工程师，杜伦大学硕士毕业。专注打磨高可用分布式架构、
+                    本地优先 AI Agent 工具以及充满交互质感的数字体验。目前在求职，
+                    同时保持每天学习与备考的节奏；离线时要么在健身房冲击 100KG 卧推，
+                    要么在城市里散步看云。
                   </>
                 }
               />
@@ -202,26 +205,26 @@ export default function Home() {
             <ul className="dot-list">
               <li>
                 <T
-                  en="Shipping CoreLayer — Local-first AI agent control plane in Rust & Tauri"
-                  zh="构建 CoreLayer — 基于 Rust & Tauri 的本地优先 AI Agent 指挥台"
+                  en="Job hunting — AI Agent / full-stack roles, interview & written-test prep"
+                  zh="求职中 — 投递 AI Agent / 全栈岗位，准备笔试与面试"
                 />
               </li>
               <li>
                 <T
-                  en="Deep diving into Rust Tokio async runtime & multi-model routing"
-                  zh="深入 Rust Tokio 异步并发机制与多模型智能路由"
+                  en="Studying every day — algorithms, system design & agent engineering"
+                  zh="每天学习 — 算法、系统设计与 Agent 工程"
                 />
               </li>
               <li>
                 <T
                   en={
                     <>
-                      Bench 100KG maintenance &amp; next roadtrip <small>exploration</small>
+                      Maintaining CoreLayer &amp; Agent Handbook <small>portfolio</small>
                     </>
                   }
                   zh={
                     <>
-                      稳固 100KG 卧推状态 &amp; 筹划下一站<small>自驾探索</small>
+                      维护 CoreLayer &amp; Agent Handbook<small>作品集</small>
                     </>
                   }
                 />

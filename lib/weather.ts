@@ -1,12 +1,14 @@
 /* ============================================================
- * 杜伦 (Durham, UK) 实时天气数据客户端
+ * 常驻城市实时天气数据客户端
  *
  * 采用 Open-Meteo 免费气象接口（无需 API Key、支持 CORS、零配额限制）：
- * 坐标：54.7761 N, -1.5759 W (Durham, UK)
+ * 坐标从 config/site.ts 的 LIVE_STATUS 取（当前广州）。
  * 客户端 15 分钟 TTL 内存缓存，避免频繁请求；网络异常时优雅降级。
  * ============================================================ */
 
-export type DurhamWeather = {
+import { LIVE_STATUS } from "@/config/site";
+
+export type LocalWeather = {
   temp: number; // 摄氏度
   isDay: boolean; // 是否白昼
   code: number; // WMO 天气代码
@@ -17,8 +19,8 @@ export type DurhamWeather = {
 };
 
 const TTL = 15 * 60 * 1000; // 15 分钟
-let cachedWeather: { ts: number; data: DurhamWeather } | null = null;
-let inflightPromise: Promise<DurhamWeather | null> | null = null;
+let cachedWeather: { ts: number; data: LocalWeather } | null = null;
+let inflightPromise: Promise<LocalWeather | null> | null = null;
 
 function parseWmoCode(code: number): { descZh: string; descEn: string; isRain: boolean; isSnow: boolean } {
   // WMO 天气代码映射
@@ -33,7 +35,7 @@ function parseWmoCode(code: number): { descZh: string; descEn: string; isRain: b
   return { descZh: "多云", descEn: "Overcast", isRain: false, isSnow: false };
 }
 
-export async function fetchDurhamWeather(): Promise<DurhamWeather | null> {
+export async function fetchLocalWeather(): Promise<LocalWeather | null> {
   if (typeof window === "undefined") return null;
 
   if (cachedWeather && Date.now() - cachedWeather.ts < TTL) {
@@ -46,7 +48,8 @@ export async function fetchDurhamWeather(): Promise<DurhamWeather | null> {
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 6000);
-      const url = "https://api.open-meteo.com/v1/forecast?latitude=54.7761&longitude=-1.5759&current=temperature_2m,weather_code,is_day";
+      const [lng, lat] = LIVE_STATUS.coord;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code,is_day`;
       const res = await fetch(url, { signal: ctrl.signal });
       clearTimeout(timer);
 
@@ -60,7 +63,7 @@ export async function fetchDurhamWeather(): Promise<DurhamWeather | null> {
       const isDay = Boolean(curr.is_day ?? 1);
       const { descZh, descEn, isRain, isSnow } = parseWmoCode(code);
 
-      const data: DurhamWeather = {
+      const data: LocalWeather = {
         temp,
         isDay,
         code,

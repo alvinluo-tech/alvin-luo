@@ -81,7 +81,7 @@ export default function ContactTile() {
         <h3 className="tile-title">
           <T en="SAY HELLO" zh="打个招呼" />
         </h3>
-        <span className="postbox-seal" aria-hidden="true" title="Durham Airmail Postmark">
+        <span className="postbox-seal" aria-hidden="true" title="Guangzhou Airmail Postmark">
           POST 📮
         </span>
       </div>

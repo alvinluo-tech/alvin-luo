@@ -6,7 +6,7 @@
  * 等距伪 3D 房间（SVG 手绘，坐标由 iso helper 在运行时生成）：
  *   · 物件即入口：书桌→项目、书架→读书、床→Now、唱片机→正在播放、
  *     明信片串→旅行、X 光海报→旗舰文章、2026 海报→年度报告
- *   · 活着的细节：伦敦时钟走真实时间、窗外天空随时段变化（点窗可切换）、
+ *   · 活着的细节：本地时钟走真实时间、窗外天空随时段变化（点窗可切换）、
  *     猫白天睡觉夜里睁眼、唱片机在音乐播放时旋转、台灯夜间点亮
  *   · 桌面端鼠标视差（两层错位）、入场逐件弹起、reduced-motion 全部静止
  *
@@ -21,7 +21,8 @@ import { T, pick, useLocale } from "./i18n";
 import { useMusic, type NowPlaying } from "@/lib/music";
 import { playClick, playVinylNeedle, playKeyThock } from "@/lib/sfx";
 import { pt, poly, boxIso, boxIsoRaised, type P } from "@/lib/iso";
-import { fetchDurhamWeather, type DurhamWeather } from "@/lib/weather";
+import { fetchLocalWeather, type LocalWeather } from "@/lib/weather";
+import { LIVE_STATUS } from "@/config/site";
 import "./RoomScene.css";
 
 /* 房间骨架 */
@@ -52,19 +53,19 @@ export default function RoomScene() {
   const [meow, setMeow] = useState(false);
   const meowTimer = useRef<number | null>(null);
 
-  /* 季节（客户端判定后才渲染：构建时刻与访问时刻可能跨月/跨季，
+  /* 生日月装饰（客户端判定后才渲染：构建时刻与访问时刻可能跨月，
      SSR 若按构建日渲染会造成水合不一致。装饰元素晚一帧出现无妨） */
-  const [season, setSeason] = useState<{ winter: boolean; birthday: boolean } | null>(null);
+  const [season, setSeason] = useState<{ birthday: boolean } | null>(null);
   useEffect(() => {
     const m = new Date().getMonth() + 1;
-    setSeason({ winter: m === 12 || m <= 2, birthday: m === 11 });
+    setSeason({ birthday: m === 11 });
   }, []);
 
-  /* 杜伦实时气象系统（Open-Meteo 免费气象接口，零 Key 依赖，15分钟缓存） */
-  const [weather, setWeather] = useState<DurhamWeather | null>(null);
+  /* 常驻城市实时气象系统（Open-Meteo 免费气象接口，零 Key 依赖，15分钟缓存） */
+  const [weather, setWeather] = useState<LocalWeather | null>(null);
   useEffect(() => {
     let alive = true;
-    fetchDurhamWeather().then((w) => {
+    fetchLocalWeather().then((w) => {
       if (alive && w) setWeather(w);
     });
     return () => {
@@ -103,7 +104,7 @@ export default function RoomScene() {
   const hour = now
     ? Number(
         new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Europe/London",
+          timeZone: LIVE_STATUS.timeZone,
           hour: "numeric",
           hourCycle: "h23",
         }).format(now),
@@ -112,7 +113,7 @@ export default function RoomScene() {
   const minute = now
     ? Number(
         new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Europe/London",
+          timeZone: LIVE_STATUS.timeZone,
           minute: "numeric",
         }).format(now),
       )
@@ -467,7 +468,7 @@ export default function RoomScene() {
                         );
                       })}
                     </g>
-                    {/* 杜伦实时下雨（51–67, 80–82）：窗玻璃雨滴滑落效果 */}
+                    {/* 本地实时下雨（51–67, 80–82）：窗玻璃雨滴滑落效果 */}
                     {weather?.isRain && (
                       <g className="room-win-rain" aria-hidden="true">
                         {[
@@ -495,9 +496,10 @@ export default function RoomScene() {
                       </g>
                     )}
 
-                    {/* 冬季（12–2 月）或实时飘雪：窗外飘雪 —— 房间不仅随时间走，也随物理世界气象联动。
+                    {/* 实时飘雪：窗外飘雪 —— 房间不仅随时间走，也随物理世界气象联动。
+                        广州基本不会飘雪，所以只跟真实天气走，不再按月份自动下雪。
                         雪片被外层 roomWindowClip 裁剪，不会飘出窗框 */}
-                    {(season?.winter || weather?.isSnow) && (
+                    {weather?.isSnow && (
                       <g className="room-win-snow" aria-hidden="true">
                         {[
                           [0.06, 7.5, 0, 1.6], [0.18, 9.2, 1.4, 2.2], [0.31, 8.1, 0.6, 1.4],
@@ -538,8 +540,8 @@ export default function RoomScene() {
                       {weather
                         ? pick(
                             locale,
-                            `Durham: ${weather.temp}°C · ${weather.descEn} (click)`,
-                            `杜伦实时：${weather.temp}°C · ${weather.descZh}（点我切换）`,
+                            `${LIVE_STATUS.cityEn}: ${weather.temp}°C · ${weather.descEn} (click)`,
+                            `${LIVE_STATUS.cityZh}实时：${weather.temp}°C · ${weather.descZh}（点我切换）`,
                           )
                         : pick(locale, `now: ${SKY_NAME[sky].en} (click)`, `现在：${SKY_NAME[sky].zh}（点我）`)}
                     </text>
@@ -576,7 +578,7 @@ export default function RoomScene() {
               </g>
             </g>
 
-            {/* 时钟（真实伦敦时间）——挂在右墙左段，避开书架与墙顶边 */}
+            {/* 时钟（常驻城市真实时间）——挂在右墙左段，避开书架与墙顶边 */}
             <g className="room-clock room-pop" style={{ "--d": "0.9s" } as React.CSSProperties} aria-hidden="true">
               <circle className="room-clock-face" cx={656} cy={186} r={28} />
               {Array.from({ length: 12 }).map((_, i) => {
@@ -1050,8 +1052,8 @@ export default function RoomScene() {
 
       <p className="room-footnote">
         <T
-          en="Hand-drawn SVG, no game engine. The clock and window follow the real time in Durham — come back at a different hour and the room changes with it."
-          zh="手绘 SVG，没有游戏引擎。时钟和窗户跟着杜伦的真实时间走——换个时间再来，房间会不一样。"
+          en={`Hand-drawn SVG, no game engine. The clock and window follow the real time in ${LIVE_STATUS.cityEn} — come back at a different hour and the room changes with it.`}
+          zh={`手绘 SVG，没有游戏引擎。时钟和窗户跟着${LIVE_STATUS.cityZh}的真实时间走——换个时间再来，房间会不一样。`}
         />
       </p>
     </div>

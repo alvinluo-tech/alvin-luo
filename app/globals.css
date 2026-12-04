@@ -4247,7 +4247,7 @@ a {
 
 /* ---- ABOUT：伦敦时钟 + 拍立得 ---- */
 
-.london-clock {
+.local-clock {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -4258,7 +4258,7 @@ a {
   margin-bottom: 0.7rem;
 }
 
-.london-clock b {
+.local-clock b {
   color: var(--ink);
 }
 
@@ -5525,11 +5525,11 @@ a {
 
 /* 3) About 杜伦时钟：360px 下 flex 单行挤成碎片，改为可换行的两段式 */
 @media (max-width: 700px) {
-  .london-clock {
+  .local-clock {
     flex-wrap: wrap;
     row-gap: 0.3rem;
   }
-  .london-clock b {
+  .local-clock b {
     white-space: nowrap;
   }
 

@@ -17,10 +17,14 @@ export const EMAIL = "luoyaosheng123@gmail.com";
 /** 年度报告年份 —— /year 页、OG 海报、终端命令共用这一个常量 */
 export const REPORT_YEAR = "2026";
 
-/** 导航活态指示器：你的所在城市与时区（访客看到的时钟以你为准） */
+/** 常驻城市与时区 —— 导航时钟、/room 天空与天气、终端 whoami/date 统一从这里取。
+ *  换城市只改这一处；天气坐标用 [经度, 纬度]。 */
 export const LIVE_STATUS = {
-  city: "DURHAM",
-  timeZone: "Europe/London",
+  city: "GUANGZHOU",
+  cityZh: "广州",
+  cityEn: "Guangzhou",
+  timeZone: "Asia/Shanghai",
+  coord: [113.2518, 23.1167] as [number, number],
 };
 
 /** 网易云 NOW PLAYING 数据源（netease-now-playing 项目部署后的地址）

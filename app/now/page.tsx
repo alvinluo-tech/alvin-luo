@@ -14,12 +14,12 @@ const SECTIONS = [
     title: "BUILDING",
     items: [
       {
-        en: "CoreLayer — A local-first desktop control plane for autonomous AI agents built with Tauri 2 and Rust",
-        zh: "CoreLayer — 基于 Tauri 2 + Rust 构建的本地优先 AI Agent 桌面指挥台",
+        en: "Job hunting — applying for AI Agent & full-stack roles, polishing the portfolio and résumé",
+        zh: "求职中 — 投递 AI Agent 与全栈岗位，同步打磨作品集和简历",
       },
       {
-        en: "Encounter & TaskFlow — Refining end-to-end encrypted intimacy log & cognitive-load task OS",
-        zh: "Encounter & TaskFlow — 持续迭代端到端加密伴侣空间与认知负荷任务系统",
+        en: "CoreLayer & Agent Handbook — keeping both flagship projects alive between interviews",
+        zh: "CoreLayer 与 Agent Handbook — 面试间隙继续维护这两个旗舰项目",
       },
     ],
   },
@@ -27,12 +27,12 @@ const SECTIONS = [
     title: "LEARNING",
     items: [
       {
-        en: "Rust systems programming, Tokio async concurrency, and Model Context Protocol (MCP)",
-        zh: "Rust 系统级编程、Tokio 异步并发机制与 Model Context Protocol (MCP)",
+        en: "Interview prep: algorithms & data structures, system design, and agent engineering deep dives",
+        zh: "面试准备：算法与数据结构、系统设计，以及 Agent 工程的深挖",
       },
       {
-        en: "Re-reading 'The Pragmatic Programmer' & exploring 2026 spatial web aesthetics",
-        zh: "重读《程序员修炼之道》& 探索 2026 前沿空间感界面交互与微动效",
+        en: "Daily study & exams — a fixed study block every day, plus the exams that come with it",
+        zh: "每天固定学习 + 考试 — 保持稳定的学习节奏，并按计划参加考试",
       },
     ],
   },
@@ -40,12 +40,12 @@ const SECTIONS = [
     title: "LIVING",
     items: [
       {
-        en: "Bench Press 100KG maintenance (and strictly avoiding squats on leg days)",
-        zh: "稳固 100KG 卧推常规组（并在练腿日理直气壮地喝蛋白粉）",
+        en: "Back in Guangzhou — rebuilding a routine around applications, study and the gym",
+        zh: "回到广州 — 围绕投递、学习和健身重建日常节奏",
       },
       {
-        en: "Durham riverside trail runs & planning the next European highland roadtrip",
-        zh: "杜伦河畔晨跑散步 & 筹划下一站欧洲高地自驾公路行",
+        en: "Bench 100KG as the baseline; planning where the next trip goes",
+        zh: "以 100KG 卧推为基准线；顺便筹划下一趟旅行去哪儿",
       },
     ],
   },
@@ -70,8 +70,8 @@ export default function NowPage() {
         </h1>
         <p className="archive-stats">
           <T
-            en="Inspired by nownownow.com · last updated: September 2026"
-            zh="灵感来自 nownownow.com · 上次更新：2026 年 9 月"
+            en="Inspired by nownownow.com · last updated: December 2026"
+            zh="灵感来自 nownownow.com · 上次更新：2026 年 12 月"
           />
         </p>
       </header>

@@ -4,11 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { T } from "./i18n";
 import { playKeyThock } from "@/lib/sfx";
-import { EMAIL, GITHUB_URL, GITHUB_USER, REPORT_YEAR } from "@/config/site";
+import { EMAIL, GITHUB_URL, GITHUB_USER, LIVE_STATUS, REPORT_YEAR } from "@/config/site";
+import { TRIPS } from "@/data/trips";
 import "./TerminalTile.css";
 
 /* Bento 里的极客终端：交互增强版，支持点触快捷芯片、键盘上下翻看历史、Matrix 绿色代码雨、AI 智能问答、高对比清晰配色 */
 type Line = { kind: "in" | "out" | "ok" | "err" | "dim"; text: string };
+
+/* 足迹统计从 TRIPS 实时算 —— 以后加站点不用再手改文案 */
+const TRIP_STATS = {
+  countries: new Set(TRIPS.map((t) => t.country)).size,
+  stops: TRIPS.length,
+};
 
 const BANNER: Line[] = [
   { kind: "dim", text: "alvin-os v2.6 (Darwin x86_64/arm64) — Session initialized" },
@@ -27,7 +34,7 @@ const SKILLS: [string, number][] = [
 function getAiResponse(query: string): string {
   const q = query.toLowerCase();
   if (!q || q === "ai" || q === "ask") {
-    return "🤖 [Alvin AI]: Ask me anything! Try:\n  • ai ask what is CoreLayer & MCP?\n  • ai ask how did you hit 100KG bench press?\n  • ai ask tell me about your projects\n  • ai ask why Durham, UK?";
+    return "🤖 [Alvin AI]: Ask me anything! Try:\n  • ai ask what is CoreLayer & MCP?\n  • ai ask how did you hit 100KG bench press?\n  • ai ask tell me about your projects\n  • ai ask where are you now?";
   }
   if (q.includes("handbook") || q.includes("指南") || q.includes("tutorial") || q.includes("learn agent")) {
     return "📖 [Alvin AI]: Agent Handbook is Alvin's open-source, pixel-art field guide to agent engineering — 19 chapters from the agent loop to production multi-agent systems, plus 21 original diagrams, 88 curated papers, 68 open-source projects and 3 workshop builds. Read it at agent-handbook.alvin-luo.me";
@@ -39,10 +46,10 @@ function getAiResponse(query: string): string {
     return "🏋️ [Alvin AI]: Alvin is officially in the 100KG Bench Press Club (PR achieved)! Program: progressive overload with strict pauses at the chest. But please don't mention squats or deadlifts—his leg day attendance record is currently '404 Not Found'. True software engineers only optimize the pressing muscles so keyboards don't stand a chance.";
   }
   if (q.includes("resume") || q.includes("cv") || q.includes("hire") || q.includes("job") || q.includes("degree") || q.includes("master") || q.includes("gpa")) {
-    return `📄 [Alvin AI]: Alvin Luo (骆耀升) — CS MSc @ Durham University (QS 85, 2027 grad), GDUT BS (GPA 3.9). Experienced in AI Agent systems, full-stack, and high-performance crawling. Printable CV with proof-of-work badges is live at /resume. Contact: ${EMAIL}`;
+    return `📄 [Alvin AI]: Alvin Luo (骆耀升) — MSc Advanced CS (AI) @ Durham University (QS 85), graduated; diploma due 8 Jan 2027. GDUT BS (GPA 3.9). Based in Guangzhou and actively job hunting for AI Agent / full-stack roles. Printable CV with proof-of-work badges is live at /resume. Contact: ${EMAIL}`;
   }
   if (q.includes("travel") || q.includes("passport") || q.includes("country") || q.includes("trip")) {
-    return "📮 [Alvin AI]: Alvin has explored 11 countries and 38 stops across Asia, Europe and Africa — from Durham castle and Icelandic glaciers to Bangkok street markets and Sahara dunes. Check out the interactive D3 Equal Earth map and vintage consular visa stamps at /travel!";
+    return `📮 [Alvin AI]: Alvin has explored ${TRIP_STATS.countries} countries and ${TRIP_STATS.stops} stops across Asia, Europe and Africa — from Durham castle and Icelandic glaciers to Bangkok street markets and Sahara dunes. Check out the interactive D3 Equal Earth map and vintage consular visa stamps at /travel!`;
   }
   if (q.includes("project") || q.includes("built") || q.includes("work") || q.includes("app") || q.includes("portfolio")) {
     return "🚀 [Alvin AI]: Flagship projects shipped by Alvin:\n  1. CoreLayer — Local-first AI agent control plane (500+ commits, Tauri 2 + Rust + MCP).\n  2. Encounter — End-to-end encrypted intimacy tracker for couples (AES-256-GCM + Supabase).\n  3. TaskFlow — Productivity OS managing cognitive energy instead of time.\n  4. Agent Handbook — Open-source pixel-art playbook for agent engineers (19 chapters, 88 papers, 68 projects).\n  5. EasySplit — 90% accuracy OCR grocery receipt splitter with FastAPI + Docker.\nCheck them out in the #projects section!";
@@ -50,8 +57,8 @@ function getAiResponse(query: string): string {
   if (q.includes("stack") || q.includes("tech") || q.includes("language") || q.includes("react") || q.includes("tailwind") || q.includes("css") || q.includes("rust")) {
     return "⚡ [Alvin AI]: Core stack: Next.js 16 (App Router), React 19, TypeScript, Rust/Tauri 2, Node.js (Hono), and Python. Alvin adheres to zero-runtime Vanilla CSS architecture—mastering fundamental web APIs for 60fps performance without framework bloat.";
   }
-  if (q.includes("durham") || q.includes("uk") || q.includes("school") || q.includes("university") || q.includes("where")) {
-    return "🏰 [Alvin AI]: Alvin is studying & engineering in Durham, United Kingdom. Historic castle surroundings, classic rainy afternoons, deep code focus, and heavy bench sessions. Watch the live Durham weather and clock in /room!";
+  if (q.includes("durham") || q.includes("uk") || q.includes("school") || q.includes("university") || q.includes("where") || q.includes("guangzhou") || q.includes("广州")) {
+    return `🏙️ [Alvin AI]: Alvin graduated from Durham University (MSc Advanced CS / AI, QS 85) — the degree certificate is due on 8 January 2027 — and is now based in ${LIVE_STATUS.cityEn}, China. He is job hunting, studying every day, and keeping the gym routine. The /room clock and weather now follow ${LIVE_STATUS.cityEn} time!`;
   }
   if (q.includes("who") || q.includes("about") || q.includes("bio") || q.includes("alvin")) {
     return "👨‍💻 [Alvin AI]: Alvin Luo — Software Engineer who lifts. Building products by day, building myself after hours. Passionate about thoughtful design engineering, weightless spatial interfaces, and progressive overload in code & gym.";
@@ -246,7 +253,7 @@ export default function TerminalTile() {
         });
         out.push({
           kind: "out",
-          text: "  help                Show this command guide\n  matrix              Launch iconic Matrix digital green code rain\n  ai ask <query>      Chat with Alvin's client-side AI agent\n  bench               Check 100KG bench press & leg day status\n  room                Visit /room (Alvin's 2.5D isometric room)\n  year                Open /year (${REPORT_YEAR} Annual Report Wrapped)\n  resume              Open /resume (CV — printable + PDF download)\n  cat xray-hero-effect Read the flagship post summary\n  vim                 A rite of passage for every engineer\n  meow                …try it\n  credits             Who built this place\n  skills              Inspect technical skill matrix\n  cat bio.txt         Read personal background & philosophy\n  ls                  List files and directories in workspace\n  whoami              Current identity, location & role\n  workout             Get a randomized daily training menu\n  contact             Show email and GitHub links\n  date                Print live local time in Durham, UK\n  sudo hire-alvin     Attempt special hiring protocol\n  clear               Clear terminal output buffer",
+          text: `  help                Show this command guide\n  matrix              Launch iconic Matrix digital green code rain\n  ai ask <query>      Chat with Alvin's client-side AI agent\n  bench               Check 100KG bench press & leg day status\n  room                Visit /room (Alvin's 2.5D isometric room)\n  year                Open /year (${REPORT_YEAR} Annual Report Wrapped)\n  resume              Open /resume (CV — printable + PDF download)\n  cat xray-hero-effect Read the flagship post summary\n  vim                 A rite of passage for every engineer\n  meow                …try it\n  credits             Who built this place\n  skills              Inspect technical skill matrix\n  cat bio.txt         Read personal background & philosophy\n  ls                  List files and directories in workspace\n  whoami              Current identity, location & role\n  workout             Get a randomized daily training menu\n  contact             Show email and GitHub links\n  date                Print live local time in ${LIVE_STATUS.cityEn}\n  sudo hire-alvin     Attempt special hiring protocol\n  clear               Clear terminal output buffer`,
         });
         break;
 
@@ -279,7 +286,7 @@ export default function TerminalTile() {
         out.push({ kind: "ok", text: "🖨 Printing résumé: /resume ..." });
         out.push({
           kind: "out",
-          text: "骆耀升 Alvin Luo — 杜伦大学 CS 硕士 (QS 85) · GPA 3.9 · CoreLayer 500+ commits\n每条主张都有站内实证链接，PDF 可直接下载。跳转中 …",
+          text: "骆耀升 Alvin Luo — 杜伦大学 CS 硕士（已毕业，学位证 2027.01.08）· GPA 3.9 · 现居广州求职中\n每条主张都有站内实证链接，PDF 可直接下载。跳转中 …",
         });
         if (typeof window !== "undefined") {
           setTimeout(() => { router.push("/resume"); }, 700);
@@ -361,7 +368,7 @@ export default function TerminalTile() {
       case "bio":
         out.push({
           kind: "out",
-          text: "Alvin Luo — Software Engineer based in Durham, UK.\nObsessed with high-performance web systems, crafting refined interfaces,\nand turning complex problems into elegant software.",
+          text: `Alvin Luo — Software Engineer based in ${LIVE_STATUS.cityEn}, China.\nDurham University MSc graduate, currently job hunting and studying daily.\nObsessed with high-performance web systems, crafting refined interfaces,\nand turning complex problems into elegant software.`,
         });
         out.push({
           kind: "dim",
@@ -383,7 +390,7 @@ export default function TerminalTile() {
       case "whoami":
         out.push({
           kind: "out",
-          text: "user: alvin\nrole: Full-stack Software Engineer\nbase: Durham, United Kingdom (54.7761° N, 1.5759° W)\nstatus: Online & Building",
+          text: `user: alvin\nrole: Full-stack Software Engineer\nbase: ${LIVE_STATUS.cityEn}, China (${LIVE_STATUS.coord[1].toFixed(4)}° N, ${LIVE_STATUS.coord[0].toFixed(4)}° E)\nstatus: Job hunting · studying daily · shipping side projects`,
         });
         break;
 
@@ -397,14 +404,14 @@ export default function TerminalTile() {
 
       case "date": {
         const now = new Date();
-        const ukTime = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Europe/London",
+        const localTime = new Intl.DateTimeFormat("en-GB", {
+          timeZone: LIVE_STATUS.timeZone,
           dateStyle: "full",
           timeStyle: "medium",
         }).format(now);
         out.push({
           kind: "ok",
-          text: `Durham, UK (Europe/London): ${ukTime}`,
+          text: `${LIVE_STATUS.cityEn}, China (${LIVE_STATUS.timeZone}): ${localTime}`,
         });
         break;
       }
@@ -489,7 +496,7 @@ export default function TerminalTile() {
           <span className="term-dot term-dot-yellow" />
           <span className="term-dot term-dot-green" />
         </div>
-        <span className="term-chrome-title">alvin@durham: ~/portfolio</span>
+        <span className="term-chrome-title">alvin@guangzhou: ~/portfolio</span>
         <span className="term-live-tag">
           <span className="term-pulse-dot" />
           INTERACTIVE
@@ -535,7 +542,7 @@ export default function TerminalTile() {
       {/* 命令行输入条：高对比、明亮光标、带执行按钮 */}
       <div className="term-input" onClick={focusInput}>
         <span className="term-prompt" aria-hidden="true">
-          alvin@durham %
+          alvin@guangzhou %
         </span>
         <input
           ref={inputRef}
